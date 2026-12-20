@@ -1,0 +1,97 @@
+openapi: 3.1.0
+info:
+  title: Northwind Orders API
+  description: Read and create orders for a Northwind account.
+  version: 2.4.0
+servers:
+  - url: https://api.northwind.example/v2
+    description: Production API
+tags:
+  - name: Orders
+    description: Order resources
+components:
+  securitySchemes:
+    ordersOAuth:
+      type: oauth2
+      description: OAuth access for order operations
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.northwind.example/token
+          scopes:
+            orders:read: Read orders
+            orders:write: Create orders
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: string
+          description: Server-assigned order ID
+        status:
+          type: string
+          enum: [pending, shipped]
+paths:
+  /orders:
+    parameters:
+      - name: X-Tenant
+        in: header
+        required: true
+        description: Tenant account identifier
+        schema:
+          type: string
+    get:
+      operationId: listOrders
+      summary: List orders
+      description: Returns a page of orders.
+      tags: [Orders]
+      security:
+        - ordersOAuth: [orders:read]
+      parameters:
+        - name: page_size
+          in: query
+          description: Maximum records to return in this page
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: A page of orders
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Order'
+                  next_cursor:
+                    type: string
+          headers:
+            X-Next-Cursor:
+              description: Next cursor for pagination, when another page exists
+              schema:
+                type: string
+    post:
+      summary: Create an order
+      tags: [Orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '201':
+          description: Created order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+  /health:
+    get:
+      summary: Check service health
+      responses:
+        '200':
+          description: Service is healthy

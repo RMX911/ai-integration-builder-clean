@@ -1,0 +1,104 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sample Contacts API",
+    "version": "1.0.0",
+    "description": "A small read-only API specification for testing OpenAPI upload and operation discovery."
+  },
+  "servers": [
+    { "url": "https://api.example.com/v1", "description": "Example server" }
+  ],
+  "tags": [
+    { "name": "Users", "description": "Retrieve user records" },
+    { "name": "Events", "description": "Retrieve event records" },
+    { "name": "System", "description": "Service status" }
+  ],
+  "paths": {
+    "/users": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "List users",
+        "operationId": "listUsers",
+        "description": "Returns a paginated list of users.",
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 20, "minimum": 1, "maximum": 100 } },
+          { "name": "cursor", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "required": false, "schema": { "type": "string", "enum": ["active", "inactive"] } }
+        ],
+        "responses": {
+          "200": { "description": "A page of users.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserPage" } } } },
+          "400": { "description": "Invalid query parameters." }
+        }
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Get user by ID",
+        "operationId": "getUserById",
+        "parameters": [
+          { "name": "userId", "in": "path", "required": true, "description": "Unique user identifier.", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "User record.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } },
+          "404": { "description": "User not found." }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "tags": ["Events"],
+        "summary": "List events",
+        "operationId": "listEvents",
+        "description": "Returns events, optionally filtered by the user who created them.",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "default": 25, "minimum": 1, "maximum": 100 } }
+        ],
+        "responses": {
+          "200": { "description": "A list of events.", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Event" } } } } }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["System"],
+        "summary": "Health check",
+        "operationId": "getHealth",
+        "responses": {
+          "200": { "description": "Service health.", "content": { "application/json": { "schema": { "type": "object", "properties": { "status": { "type": "string", "example": "ok" } }, "required": ["status"] } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "required": ["id", "name", "email"],
+        "properties": {
+          "id": { "type": "string", "example": "usr_123" },
+          "name": { "type": "string", "example": "Alex Morgan" },
+          "email": { "type": "string", "format": "email", "example": "alex@example.com" },
+          "status": { "type": "string", "enum": ["active", "inactive"], "example": "active" }
+        }
+      },
+      "UserPage": {
+        "type": "object",
+        "properties": {
+          "data": { "type": "array", "items": { "$ref": "#/components/schemas/User" } },
+          "next_cursor": { "type": "string", "nullable": true, "example": "cur_next_456" }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": ["id", "name", "created_at"],
+        "properties": {
+          "id": { "type": "string", "example": "evt_456" },
+          "name": { "type": "string", "example": "Product demo" },
+          "created_at": { "type": "string", "format": "date-time", "example": "2026-12-18T10:00:00Z" }
+        }
+      }
+    }
+  }
+}

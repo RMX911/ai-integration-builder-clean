@@ -1,0 +1,952 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V6 - 06b Operation Details Modal — API Code Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-implemented': '#15803D',
+        'status-implemented-bg': '#DCFCE7',
+        'status-simulated': '#B45309',
+        'status-simulated-bg': '#FEF3C7',
+        'status-scaffolded': '#3730A3',
+        'status-scaffolded-bg': '#E0E7FF',
+        'status-unsupported': '#475569',
+        'status-unsupported-bg': '#F1F5F9',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="flex min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-light-outline-variant">
+          <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="2"></rect>
+              <path d="M10 6.5H15.5C16.6046 6.5 17.5 7.39543 17.5 8.5V14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M14 17.5H8.5C7.39543 17.5 6.5 16.6046 6.5 15.5V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">API Code Builder</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1">
+          <a href="#projects" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-light-secondary-container text-light-primary font-medium transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_code</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Projects</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-surface-container-lowest text-light-primary tabular-nums">
+              <span class="font-body text-label-md" data-design-text-token="label-md">4</span>
+            </span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5 shrink-0" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">No live credentials</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Code generation uses public docs only. You control credentials in your own app.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 flex items-center justify-between gap-4 shrink-0 relative z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+          <a href="#projects" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Projects</a>
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Calendly Data Sync</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Open contextual help" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+          </button>
+          <span class="h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-2.5 pl-1">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-body text-label-md" aria-hidden="true">AM</div>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-on-surface leading-none" data-design-text-token="label-lg">Alex Morgan</span>
+              <span class="font-body text-label-md text-light-on-surface-variant mt-0.5" data-design-text-token="label-md">Developer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Canvas -->
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Project Header -->
+        <section class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Calendly Data Sync</h1>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-status-implemented-bg text-status-implemented" role="status">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">Generated</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Calendly API v2 · 126 operations discovered · Only read-only GET operations are selectable in MVP
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="unsaved-indicator" hidden class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-simulated-bg text-status-simulated font-body text-label-md" role="status" data-design-text-token="label-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-simulated" aria-hidden="true"></span>
+              <span>Unsaved changes</span>
+            </span>
+            <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Download Code</span>
+            </button>
+            <button id="regenerate-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Regenerate Code</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Simplified 4-Tab Project Navigation -->
+        <nav aria-label="Project workspaces" class="border-b border-light-outline-variant flex items-center gap-2 overflow-x-auto">
+          <a href="#overview" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap">Overview</a>
+          <a href="#code" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Code</span>
+            <span class="material-symbols-outlined text-body-md text-status-simulated" title="1 unresolved code check warning" aria-label="1 unresolved code check warning">warning</span>
+          </a>
+          <a href="#configure" aria-current="page" class="px-4 py-2.5 border-b-2 border-light-primary text-light-primary font-body text-label-lg whitespace-nowrap">Configure</a>
+          <a href="#try-it-out" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap">Try It Out <span class="text-light-on-surface-variant">(Optional)</span></a>
+        </nav>
+
+        <!-- Secondary Configuration Navigation (Distinct Segmented Control) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div role="tablist" aria-label="Configuration sections" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <button type="button" role="tab" id="subtab-operations" aria-selected="true" aria-controls="panel-operations" data-subtab="operations" class="subtab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">api</span>
+              <span>API Operations</span>
+              <span id="subtab-ops-badge" class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-body text-label-md tabular-nums">8</span>
+            </button>
+            <button type="button" role="tab" id="subtab-features" aria-selected="false" aria-controls="panel-features" data-subtab="features" class="subtab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+              <span>Code Features</span>
+              <span id="subtab-features-badge" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md tabular-nums">9/9</span>
+            </button>
+            <button type="button" role="tab" id="subtab-advanced" aria-selected="false" aria-controls="panel-advanced" data-subtab="advanced" class="subtab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span>Advanced Settings</span>
+            </button>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Selections and settings are preserved across tabs</span>
+        </div>
+
+        <!-- SUB-TAB 1: API OPERATIONS (Default Active) -->
+        <div id="panel-operations" role="tabpanel" aria-labelledby="subtab-operations" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- Left/Main Operations Browser -->
+          <div id="ops-main-col" class="lg:col-span-12 flex flex-col gap-6">
+            <section aria-labelledby="ops-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm flex flex-col overflow-hidden">
+
+              <!-- Header: Counts + Browsing Mode Switcher + Bulk Controls -->
+              <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h2 id="ops-heading" class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">API Operations</h2>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">126 discovered</span>
+                  <span id="selected-count-pill" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-body text-label-md tabular-nums" data-design-text-token="label-md">8 selected</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <!-- Browsing Mode Switcher -->
+                  <div role="tablist" aria-label="Operations browsing mode" class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+                    <button type="button" role="tab" aria-selected="true" data-view="grouped" class="view-mode-btn px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-md shadow-sm">
+                      Grouped view
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-view="flat" class="view-mode-btn px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md">
+                      All operations
+                    </button>
+                  </div>
+
+                  <button id="select-filtered-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-body text-label-md text-light-on-surface">
+                    Select filtered
+                  </button>
+                  <button id="clear-selection-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-body text-label-md text-light-on-surface-variant">
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Search & Filter Toolbar -->
+              <div class="px-4 py-3 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center gap-3">
+                <div class="relative flex-1 min-w-60">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                  <input id="ops-search" type="search" placeholder="Search operation name, endpoint path, or description..." class="w-full pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+
+                <select id="ops-method-filter" aria-label="Filter by HTTP method" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                  <option value="ALL">All methods</option>
+                  <option value="GET">GET (Read-only)</option>
+                  <option value="POST">POST (Write · Disabled)</option>
+                  <option value="PATCH">PATCH (Write · Disabled)</option>
+                  <option value="DELETE">DELETE (Write · Disabled)</option>
+                </select>
+
+                <select id="ops-category-filter" aria-label="Filter by OpenAPI tag" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-sm text-light-on-surface">
+                  <option value="ALL">All OpenAPI tags (6)</option>
+                  <option value="Scheduled Events">Scheduled Events</option>
+                  <option value="Invitees">Invitees</option>
+                  <option value="Event Types">Event Types</option>
+                  <option value="Availability">Availability</option>
+                  <option value="Organization and Users">Organization and Users</option>
+                  <option value="Webhooks">Webhooks</option>
+                </select>
+              </div>
+
+              <!-- Compact Operations Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-body text-label-md">
+                      <th class="py-2 pl-4 pr-2 w-10"><span class="sr-only">Select</span></th>
+                      <th class="py-2 px-3">Operation</th>
+                      <th class="py-2 px-3 w-20">Method</th>
+                      <th class="py-2 px-3">Endpoint</th>
+                      <th class="py-2 px-3">Description</th>
+                      <th class="py-2 pl-3 pr-4 text-right w-32">Match</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ops-tbody" class="divide-y divide-light-outline-variant"></tbody>
+                </table>
+              </div>
+
+              <!-- Pagination Footer -->
+              <footer class="px-4 py-3 bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <span id="ops-page-info" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–12 of 126 operations</span>
+                <div class="flex items-center gap-2">
+                  <button id="ops-prev-btn" type="button" class="px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-body text-label-md text-light-on-surface disabled:opacity-50">
+                    Previous
+                  </button>
+                  <span id="ops-page-num" class="font-body text-label-md text-light-on-surface px-2 tabular-nums" data-design-text-token="label-md">Page 1 of 11</span>
+                  <button id="ops-next-btn" type="button" class="px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-body text-label-md text-light-on-surface disabled:opacity-50">
+                    Next
+                  </button>
+                </div>
+              </footer>
+            </section>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: CODE FEATURES -->
+        <section id="panel-features" role="tabpanel" aria-labelledby="subtab-features" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Code Features</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Supporting capabilities included in the generated Python package. Required core modules are always included.
+              </p>
+            </div>
+            <span id="features-summary-pill" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-body text-label-md tabular-nums" data-design-text-token="label-md">9 of 9 enabled</span>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant">
+            <label class="flex items-center justify-between gap-4 px-4 py-3 bg-light-surface-container-low cursor-not-allowed">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked disabled data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary disabled:opacity-70">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">API client</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Typed HTTP client class with base URL, session pooling, and method wrappers for selected operations.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-secondary-container text-light-primary font-body text-label-md" data-design-text-token="label-md">Required</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 bg-light-surface-container-low cursor-not-allowed">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked disabled data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary disabled:opacity-70">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Authentication scaffolding</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">OAuth 2.0 Bearer header injection reading token values from environment variables at runtime.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-secondary-container text-light-primary font-body text-label-md" data-design-text-token="label-md">Required</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Pagination</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Automatic cursor iteration using <code class="font-mono text-mono-sm">page_token</code> across multi-page list endpoints.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Retry and rate-limit handling</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Exponential backoff on HTTP 429/5xx responses with <code class="font-mono text-mono-sm">Retry-After</code> header support.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Error handling</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Structured exception hierarchy mapping API status codes and payload error details.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Structured logging</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">JSON request/response metadata logging with automatic authorization header redaction.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Environment configuration</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Generates <code class="font-mono text-mono-sm">.env.example</code> and validated settings loader without hardcoded secrets.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">README and setup guide</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Installation steps, environment variable instructions, and runnable usage snippets.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Default</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" checked data-feature-toggle class="mt-0.5 w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span class="flex flex-col">
+                  <span class="font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Optional mock tests</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pytest unit and contract test suite using deterministic mock payloads from OpenAPI schemas.</span>
+                </span>
+              </span>
+              <span class="shrink-0 px-2 py-0.5 rounded border border-light-outline-variant text-light-on-surface-variant font-body text-label-md" data-design-text-token="label-md">Optional</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- SUB-TAB 3: ADVANCED SETTINGS -->
+        <section id="panel-advanced" role="tabpanel" aria-labelledby="subtab-advanced" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-light-outline-variant flex flex-col gap-0.5">
+            <h2 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Advanced Settings</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Language target, output serialization, and runtime retry defaults for the generated package.
+            </p>
+          </div>
+
+          <div class="p-5 flex flex-col gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Programming language</span>
+                <select data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="python-3.11" selected>Python 3.11+</option>
+                  <option value="typescript-5">TypeScript 5.x (Node 20+)</option>
+                </select>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Runtime target for client &amp; type definitions.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Output format</span>
+                <select data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="json" selected>JSON (Default)</option>
+                  <option value="pydantic">Pydantic v2 Models</option>
+                  <option value="dataclasses">Typed Dataclasses</option>
+                </select>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">How endpoint responses are returned to callers.</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Retry configuration</span>
+                <select data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="exp-3" selected>Exponential backoff (max 3)</option>
+                  <option value="exp-5">Exponential backoff (max 5)</option>
+                  <option value="none">Disabled (fail fast)</option>
+                </select>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Applied to transient 429 and 5xx HTTP errors.</span>
+              </label>
+            </div>
+
+            <!-- Collapsed Additional Package Options -->
+            <div class="pt-4 border-t border-light-outline-variant">
+              <button id="adv-settings-btn" type="button" aria-expanded="false" aria-controls="adv-settings-panel" class="w-full flex items-center justify-between py-1 text-left text-light-on-surface hover:text-light-primary">
+                <span class="flex items-center gap-2 font-body text-label-lg" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">settings_applications</span>
+                  <span>Additional package options (Timeout, Module naming, HTTP transport)</span>
+                </span>
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </button>
+              <div id="adv-settings-panel" hidden class="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-light-surface-container-low p-4 rounded border border-light-outline-variant mt-2">
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Package name</span>
+                  <input type="text" value="calendly_sync" data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Request timeout (seconds)</span>
+                  <input type="number" value="30" min="5" max="120" data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">HTTP client library</span>
+                  <select data-setting-control class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-body text-body-sm text-light-on-surface">
+                    <option value="httpx" selected>httpx (sync + async)</option>
+                    <option value="requests">requests (sync only)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Centred Operation Details Modal Dialog -->
+  <div id="op-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-light-on-surface/50">
+    <div id="op-modal-card" class="w-[95vw] sm:w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-xl flex flex-col overflow-hidden">
+
+      <!-- Modal Header: Prominent Operation Name, HTTP Method, Endpoint & Close -->
+      <header class="px-5 py-4 border-b border-light-outline-variant flex items-start justify-between gap-4 bg-light-surface-container-lowest">
+        <div class="flex flex-col gap-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-tag" class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">OpenAPI tag: Scheduled Events</span>
+            <span class="text-light-outline-variant" aria-hidden="true">·</span>
+            <span id="modal-support" class="font-body text-label-md text-status-implemented" data-design-text-token="label-md">Supported (Read-only GET)</span>
+          </div>
+          <h2 id="modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">List Scheduled Events</h2>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <span id="modal-method" class="px-2 py-0.5 rounded bg-light-secondary-container text-light-primary font-mono text-mono-sm font-medium" data-design-text-token="mono-sm">GET</span>
+            <code id="modal-path" class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-2 py-0.5 rounded border border-light-outline-variant" data-design-text-token="mono-sm">/scheduled_events</code>
+          </div>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close operation details" class="p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Modal Body: Clearly Separated Sections -->
+      <div class="divide-y divide-light-outline-variant">
+
+        <!-- Section 1: Description -->
+        <section class="px-5 py-3.5 flex flex-col gap-1">
+          <h3 class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Description</h3>
+          <p id="modal-desc" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+            Returns scheduled events filtered by date range or status.
+          </p>
+        </section>
+
+        <!-- Section 2: Parameters -->
+        <section class="px-5 py-3.5 flex flex-col gap-1.5">
+          <h3 class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Parameters</h3>
+          <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-3 py-2 rounded border border-light-outline-variant block" data-design-text-token="mono-sm">min_start_time, max_start_time, status, page_token</code>
+        </section>
+
+        <!-- Section 3: Response Schema -->
+        <section class="px-5 py-3.5 flex flex-col gap-1.5">
+          <h3 class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Response Schema</h3>
+          <code class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container-low px-3 py-2 rounded border border-light-outline-variant block" data-design-text-token="mono-sm">{ collection: Event[], pagination: { next_page_token } }</code>
+        </section>
+
+        <!-- Section 4: Authentication & Pagination -->
+        <section class="px-5 py-3.5 flex flex-col gap-1">
+          <h3 class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Authentication &amp; Pagination</h3>
+          <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+            OAuth 2.0 Bearer · Cursor-based (<code class="font-mono text-mono-sm">page_token</code>)
+          </p>
+        </section>
+
+        <!-- Section 5: Documentation Source -->
+        <section class="px-5 py-3.5 flex flex-col gap-1">
+          <h3 class="font-body text-label-md text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-md">Documentation Source</h3>
+          <a href="#doc-source" class="inline-flex items-center gap-1.5 font-body text-label-md text-light-primary hover:underline w-fit" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>Calendly API v2 OpenAPI Spec</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="px-5 py-3 bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Closing preserves your current filters and selected operations.</span>
+        <button id="close-modal-footer-btn" type="button" class="px-4 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-body text-label-lg text-light-on-surface transition-colors duration-state-change">
+          Close
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tags = ['Scheduled Events', 'Invitees', 'Event Types', 'Availability', 'Organization and Users', 'Webhooks'];
+      const featured = [
+        { id: 1, name: 'List Scheduled Events', method: 'GET', path: '/scheduled_events', desc: 'Returns scheduled events filtered by date range or status.', tag: 'Scheduled Events', rec: true, sel: true },
+        { id: 2, name: 'Get Scheduled Event', method: 'GET', path: '/scheduled_events/{uuid}', desc: 'Retrieves full details for a single scheduled event.', tag: 'Scheduled Events', rec: true, sel: true },
+        { id: 3, name: 'Cancel Scheduled Event', method: 'POST', path: '/scheduled_events/{uuid}/cancellation', desc: 'Cancels an active scheduled event.', tag: 'Scheduled Events', rec: false, sel: false },
+        { id: 4, name: 'List Event Invitees', method: 'GET', path: '/scheduled_events/{uuid}/invitees', desc: 'Retrieves invitee names, emails, and attendance status.', tag: 'Invitees', rec: true, sel: true },
+        { id: 5, name: 'Get Event Invitee', method: 'GET', path: '/scheduled_events/{uuid}/invitees/{id}', desc: 'Fetches a single invitee record and form answers.', tag: 'Invitees', rec: true, sel: true },
+        { id: 6, name: 'Mark Invitee No-Show', method: 'POST', path: '/invitee_no_shows', desc: 'Records a no-show status for an invitee.', tag: 'Invitees', rec: false, sel: false },
+        { id: 7, name: 'List Event Types', method: 'GET', path: '/event_types', desc: 'Returns configured event types for a user or org.', tag: 'Event Types', rec: true, sel: true },
+        { id: 8, name: 'Get Event Type', method: 'GET', path: '/event_types/{uuid}', desc: 'Retrieves duration and settings for an event type.', tag: 'Event Types', rec: true, sel: true },
+        { id: 9, name: 'List User Availability', method: 'GET', path: '/user_availability_schedules', desc: 'Lists weekly availability schedules.', tag: 'Availability', rec: true, sel: true },
+        { id: 10, name: 'List User Busy Times', method: 'GET', path: '/user_busy_times', desc: 'Returns busy calendar intervals for a date range.', tag: 'Availability', rec: true, sel: true },
+        { id: 11, name: 'List Org Memberships', method: 'GET', path: '/organization_memberships', desc: 'Lists host memberships within an organization.', tag: 'Organization and Users', rec: false, sel: false },
+        { id: 12, name: 'Create Webhook', method: 'POST', path: '/webhook_subscriptions', desc: 'Registers a webhook endpoint for event notifications.', tag: 'Webhooks', rec: false, sel: false }
+      ];
+
+      const operations = [...featured];
+      const methods = ['GET', 'GET', 'POST', 'PATCH', 'DELETE'];
+      for (let i = 13; i <= 126; i++) {
+        const tag = tags[i % tags.length];
+        const m = methods[i % methods.length];
+        operations.push({
+          id: i,
+          name: `${m === 'GET' ? 'List' : m === 'POST' ? 'Create' : m === 'PATCH' ? 'Update' : 'Delete'} ${tag.split(' ')[0]} #${i}`,
+          method: m,
+          path: `/${tag.toLowerCase().replace(/\s+/g, '_')}/items_${i}`,
+          desc: `Discovered endpoint #${i} from ${tag} OpenAPI tag.`,
+          tag,
+          rec: false,
+          sel: false
+        });
+      }
+
+      let viewMode = 'grouped';
+      let currentPage = 1;
+      const pageSize = 12;
+      const collapsed = new Set();
+
+      const tbody = document.getElementById('ops-tbody');
+      const searchEl = document.getElementById('ops-search');
+      const methodEl = document.getElementById('ops-method-filter');
+      const catEl = document.getElementById('ops-category-filter');
+      const countPill = document.getElementById('selected-count-pill');
+      const pageInfo = document.getElementById('ops-page-info');
+      const pageNum = document.getElementById('ops-page-num');
+      const prevBtn = document.getElementById('ops-prev-btn');
+      const nextBtn = document.getElementById('ops-next-btn');
+      const drawer = document.getElementById('op-drawer');
+      const mainCol = document.getElementById('ops-main-col');
+
+      function getFiltered() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const m = methodEl.value;
+        const c = catEl.value;
+        return operations.filter((o) => {
+          if (m !== 'ALL' && o.method !== m) return false;
+          if (c !== 'ALL' && o.tag !== c) return false;
+          if (q && !o.name.toLowerCase().includes(q) && !o.path.toLowerCase().includes(q) && !o.desc.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function rowHtml(op) {
+        const isGet = op.method === 'GET';
+        return `
+          <tr class="hover:bg-light-surface-container-low cursor-pointer ${!isGet ? 'bg-light-surface-container-low' : ''}" data-row-id="${op.id}">
+            <td class="py-2.5 pl-4 pr-2" onclick="event.stopPropagation()">
+              <input type="checkbox" data-op-id="${op.id}" ${op.sel ? 'checked' : ''} ${!isGet ? 'disabled title="Write operations excluded in read-only MVP"' : ''} class="w-4 h-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary disabled:opacity-40" />
+            </td>
+            <td class="py-2.5 px-3 font-body text-body-sm text-light-on-surface font-medium">${op.name}</td>
+            <td class="py-2.5 px-3"><span class="px-1.5 py-0.5 rounded ${isGet ? 'bg-light-secondary-container text-light-primary' : 'bg-status-unsupported-bg text-status-unsupported'} font-mono text-mono-sm">${op.method}</span></td>
+            <td class="py-2.5 px-3 font-mono text-mono-sm text-light-on-surface-variant">${op.path}</td>
+            <td class="py-2.5 px-3 font-body text-body-sm text-light-on-surface-variant">${op.desc}</td>
+            <td class="py-2.5 pl-3 pr-4 text-right">${op.rec ? '<span class="font-body text-label-md text-status-implemented">Recommended</span>' : (!isGet ? '<span class="font-body text-label-md text-light-on-surface-variant">Read-only MVP</span>' : '')}</td>
+          </tr>
+        `;
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * pageSize;
+        const items = filtered.slice(start, start + pageSize);
+
+        let html = '';
+        if (items.length === 0) {
+          html = '<tr><td colspan="6" class="p-8 text-center font-body text-body-sm text-light-on-surface-variant">No operations match your filters.</td></tr>';
+        } else if (viewMode === 'flat') {
+          html = items.map(rowHtml).join('');
+        } else {
+          const groups = new Map();
+          items.forEach((o) => {
+            if (!groups.has(o.tag)) groups.set(o.tag, []);
+            groups.get(o.tag).push(o);
+          });
+          groups.forEach((grpItems, tag) => {
+            const allInTag = operations.filter((o) => o.tag === tag && o.method === 'GET');
+            const selInTag = allInTag.filter((o) => o.sel).length;
+            const isCol = collapsed.has(tag);
+            html += `
+              <tr class="bg-light-surface-container-low">
+                <td colspan="6" class="px-4 py-2">
+                  <div class="flex items-center justify-between">
+                    <button type="button" data-toggle-tag="${tag}" class="flex items-center gap-2 font-body text-label-lg text-light-on-surface hover:text-light-primary">
+                      <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">${isCol ? 'chevron_right' : 'expand_more'}</span>
+                      <span>${tag}</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant">OpenAPI tag · ${selInTag}/${allInTag.length} GET selected</span>
+                    </button>
+                    <button type="button" data-select-tag="${tag}" class="font-body text-label-md text-light-primary hover:underline">Select all GET in tag</button>
+                  </div>
+                </td>
+              </tr>
+              ${isCol ? '' : grpItems.map(rowHtml).join('')}
+            `;
+          });
+        }
+
+        tbody.innerHTML = html;
+        const selectedCount = operations.filter((o) => o.sel).length;
+        countPill.textContent = `${selectedCount} selected`;
+        const subtabOpsBadge = document.getElementById('subtab-ops-badge');
+        if (subtabOpsBadge) subtabOpsBadge.textContent = String(selectedCount);
+        pageInfo.textContent = `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length} operations`;
+        pageNum.textContent = `Page ${currentPage} of ${totalPages}`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+      }
+
+      const unsavedEl = document.getElementById('unsaved-indicator');
+      function markUnsaved() {
+        unsavedEl?.removeAttribute('hidden');
+      }
+
+      // Secondary Sub-Tab Navigation
+      const subtabPanels = {
+        operations: document.getElementById('panel-operations'),
+        features: document.getElementById('panel-features'),
+        advanced: document.getElementById('panel-advanced')
+      };
+      document.querySelectorAll('.subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.subtab;
+          document.querySelectorAll('.subtab-btn').forEach((b) => {
+            const active = b.dataset.subtab === target;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'subtab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-body text-label-lg shadow-sm transition-colors duration-state-change'
+              : 'subtab-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change';
+          });
+          Object.entries(subtabPanels).forEach(([key, panel]) => {
+            if (!panel) return;
+            key === target ? panel.removeAttribute('hidden') : panel.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      // Feature Toggles & Advanced Settings Unsaved Tracking
+      const featureToggles = Array.from(document.querySelectorAll('[data-feature-toggle]'));
+      const featuresSummaryPill = document.getElementById('features-summary-pill');
+      const subtabFeaturesBadge = document.getElementById('subtab-features-badge');
+      function updateFeatureCounts() {
+        const enabled = featureToggles.filter((el) => el.checked).length;
+        const total = featureToggles.length;
+        if (featuresSummaryPill) featuresSummaryPill.textContent = `${enabled} of ${total} enabled`;
+        if (subtabFeaturesBadge) subtabFeaturesBadge.textContent = `${enabled}/${total}`;
+      }
+      featureToggles.forEach((el) => {
+        el.addEventListener('change', () => {
+          updateFeatureCounts();
+          markUnsaved();
+        });
+      });
+      document.querySelectorAll('[data-setting-control]').forEach((el) => {
+        el.addEventListener('change', markUnsaved);
+      });
+      document.getElementById('regenerate-btn')?.addEventListener('click', () => {
+        unsavedEl?.setAttribute('hidden', '');
+      });
+
+      document.querySelectorAll('.view-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewMode = btn.dataset.view;
+          document.querySelectorAll('.view-mode-btn').forEach((b) => {
+            const active = b.dataset.view === viewMode;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'view-mode-btn px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary font-body text-label-md shadow-sm'
+              : 'view-mode-btn px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md';
+          });
+          render();
+        });
+      });
+
+      tbody.addEventListener('change', (e) => {
+        if (e.target.dataset.opId) {
+          const op = operations.find((o) => o.id === Number(e.target.dataset.opId));
+          if (op) {
+            op.sel = e.target.checked;
+            markUnsaved();
+          }
+          render();
+        }
+      });
+
+      tbody.addEventListener('click', (e) => {
+        const tBtn = e.target.closest('[data-toggle-tag]');
+        if (tBtn) {
+          const tag = tBtn.dataset.toggleTag;
+          collapsed.has(tag) ? collapsed.delete(tag) : collapsed.add(tag);
+          render();
+          return;
+        }
+        const sBtn = e.target.closest('[data-select-tag]');
+        if (sBtn) {
+          operations.forEach((o) => { if (o.tag === sBtn.dataset.selectTag && o.method === 'GET') o.sel = true; });
+          markUnsaved();
+          render();
+          return;
+        }
+        const row = e.target.closest('[data-row-id]');
+        if (row) {
+          const op = operations.find((o) => o.id === Number(row.dataset.rowId));
+          if (op) {
+            document.getElementById('modal-tag').textContent = `OpenAPI tag: ${op.tag}`;
+            document.getElementById('modal-title').textContent = op.name;
+            const methodElBadge = document.getElementById('modal-method');
+            methodElBadge.textContent = op.method;
+            methodElBadge.className = op.method === 'GET'
+              ? 'px-2 py-0.5 rounded bg-light-secondary-container text-light-primary font-mono text-mono-sm font-medium'
+              : 'px-2 py-0.5 rounded bg-status-unsupported-bg text-status-unsupported font-mono text-mono-sm font-medium';
+            document.getElementById('modal-path').textContent = op.path;
+            document.getElementById('modal-desc').textContent = op.desc;
+            const sup = document.getElementById('modal-support');
+            sup.textContent = op.method === 'GET' ? 'Supported (Read-only GET)' : 'Excluded in MVP (Write operations disabled)';
+            sup.className = op.method === 'GET' ? 'font-body text-label-md text-status-implemented' : 'font-body text-label-md text-status-simulated';
+            opModal?.removeAttribute('hidden');
+          }
+        }
+      });
+
+      function closeModal() {
+        opModal?.setAttribute('hidden', '');
+      }
+      document.getElementById('close-modal-btn')?.addEventListener('click', closeModal);
+      document.getElementById('close-modal-footer-btn')?.addEventListener('click', closeModal);
+      opModal?.addEventListener('click', (e) => {
+        if (e.target === opModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && opModal && !opModal.hasAttribute('hidden')) closeModal();
+      });
+
+      document.getElementById('select-filtered-btn')?.addEventListener('click', () => {
+        getFiltered().forEach((o) => { if (o.method === 'GET') o.sel = true; });
+        markUnsaved();
+        render();
+      });
+      document.getElementById('clear-selection-btn')?.addEventListener('click', () => {
+        operations.forEach((o) => { o.sel = false; });
+        markUnsaved();
+        render();
+      });
+      searchEl?.addEventListener('input', () => { currentPage = 1; render(); });
+      methodEl?.addEventListener('change', () => { currentPage = 1; render(); });
+      catEl?.addEventListener('change', () => { currentPage = 1; render(); });
+      prevBtn?.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+      nextBtn?.addEventListener('click', () => { currentPage++; render(); });
+
+      const advBtn = document.getElementById('adv-settings-btn');
+      const advPanel = document.getElementById('adv-settings-panel');
+      advBtn?.addEventListener('click', () => {
+        const exp = advBtn.getAttribute('aria-expanded') === 'true';
+        advBtn.setAttribute('aria-expanded', String(!exp));
+        exp ? advPanel?.setAttribute('hidden', '') : advPanel?.removeAttribute('hidden');
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

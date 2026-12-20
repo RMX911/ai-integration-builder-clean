@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Sample Contacts API
+  description: A small read-only API specification for testing OpenAPI upload and operation discovery.
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Example server
+tags:
+  - name: Users
+    description: Retrieve user records
+  - name: Events
+    description: Retrieve event records
+  - name: System
+    description: Service status
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      summary: List users
+      tags: [Users]
+      responses:
+        '200':
+          description: User collection
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+  /users/{userId}:
+    get:
+      operationId: getUserById
+      summary: Get user by ID
+      tags: [Users]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: User record
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  name: { type: string }
+  /events:
+    get:
+      operationId: listEvents
+      summary: List events
+      tags: [Events]
+      responses:
+        '200':
+          description: Event collection
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    startsAt: { type: string, format: date-time }
+  /health:
+    get:
+      summary: Health check
+      tags: [System]
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }

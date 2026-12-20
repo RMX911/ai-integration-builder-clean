@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V6 - 04c Code Workspace · Terminal Tab — API Code Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-implemented': '#15803D',
+        'status-implemented-bg': '#DCFCE7',
+        'status-simulated': '#B45309',
+        'status-simulated-bg': '#FEF3C7',
+        'status-scaffolded': '#3730A3',
+        'status-scaffolded-bg': '#E0E7FF',
+        'status-unsupported': '#475569',
+        'status-unsupported-bg': '#F1F5F9',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E7FF',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="flex min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-light-outline-variant">
+          <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="2"></rect>
+              <path d="M10 6.5H15.5C16.6046 6.5 17.5 7.39543 17.5 8.5V14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M14 17.5H8.5C7.39543 17.5 6.5 16.6046 6.5 15.5V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">API Code Builder</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1">
+          <a href="#projects" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-light-secondary-container text-light-primary font-medium transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_code</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Projects</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-surface-container-lowest text-light-primary tabular-nums">
+              <span class="font-body text-label-md" data-design-text-token="label-md">4</span>
+            </span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-light-primary mt-0.5 shrink-0" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">No live credentials</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Code generation uses public docs only. You control credentials in your own app.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 flex items-center justify-between gap-4 shrink-0 relative z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2">
+          <a href="#projects" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Projects</a>
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Calendly Data Sync</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Open contextual help" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+          </button>
+          <span class="h-5 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-2.5 pl-1">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-body text-label-md" aria-hidden="true">AM</div>
+            <div class="flex flex-col">
+              <span class="font-body text-label-lg text-light-on-surface leading-none" data-design-text-token="label-lg">Alex Morgan</span>
+              <span class="font-body text-label-md text-light-on-surface-variant mt-0.5" data-design-text-token="label-md">Developer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Canvas -->
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-5">
+
+        <!-- Project Header -->
+        <section class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Calendly Data Sync</h1>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-status-implemented-bg text-status-implemented" role="status">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                <span class="font-body text-label-md" data-design-text-token="label-md">Generated</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Calendly API v2 · Python · 11 files · Click any check icon to inspect details
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Download Code (ZIP)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Simplified 4-Tab Project Navigation -->
+        <nav aria-label="Project workspaces" class="border-b border-light-outline-variant flex items-center gap-2 overflow-x-auto">
+          <a href="../v6-project-overview/ProjectOverview.html" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap">Overview</a>
+          <a href="#code" aria-current="page" class="px-4 py-2.5 border-b-2 border-light-primary text-light-primary font-body text-label-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Code</span>
+            <span class="material-symbols-outlined text-body-md text-status-simulated" title="1 unresolved code check warning" aria-label="1 unresolved code check warning">warning</span>
+          </a>
+          <a href="../v6-project-configure/ProjectConfigure.html" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap">Configure</a>
+          <a href="../v6-project-try-it-out/ProjectTryItOut.html" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg whitespace-nowrap">Try It Out <span class="text-light-on-surface-variant">(Optional)</span></a>
+        </nav>
+
+        <!-- Unobtrusive Validation Notification -->
+        <aside id="validation-notice-banner" role="status" class="bg-status-simulated-bg border border-light-outline-variant rounded-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-title-md text-status-simulated shrink-0" aria-hidden="true">warning</span>
+            <span class="font-body text-body-sm text-light-on-surface">
+              Validation completed with <strong>1 warning</strong> in <code class="font-mono text-mono-sm">src/pagination.py</code> (line 6).
+            </span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../v6-validation-report/ValidationReport.html" class="px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container font-body text-label-md text-light-primary">
+              Review Report
+            </a>
+          </div>
+        </aside>
+
+        <!-- VS CODE-INSPIRED DEVELOPMENT WORKSPACE -->
+        <section aria-label="Code development workspace" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm flex flex-col overflow-hidden">
+
+          <!-- Top IDE Toolbar: Explorer Toggle | Open File Tabs | Code Health Summary | File Actions -->
+          <div class="px-3 py-2 border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <button id="toggle-explorer-btn" type="button" aria-expanded="true" aria-controls="file-explorer-aside" title="Toggle File Explorer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dock_to_right</span>
+                <span>Explorer</span>
+              </button>
+
+              <!-- Editor Tabs -->
+              <div role="tablist" aria-label="Open files" class="flex items-center gap-1">
+                <button type="button" role="tab" aria-selected="true" data-tab-file="src/client.py" class="editor-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm font-medium shadow-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                  <span>src/client.py</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-file="src/pagination.py" class="editor-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                  <span>src/pagination.py</span>
+                  <span class="w-2 h-2 rounded-full bg-status-simulated" title="1 warning" aria-label="1 warning"></span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-file="README.md" class="editor-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+                  <span>README.md</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <!-- Compact Code Health Summary (Clicking opens detailed validation panel / Problems) -->
+              <button id="code-health-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-md transition-colors duration-state-change" title="Open Code Health details">
+                <span class="material-symbols-outlined text-body-md text-status-implemented" aria-hidden="true">check_circle</span>
+                <span class="tabular-nums">7 passed</span>
+                <span class="text-light-outline-variant" aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1 text-status-simulated tabular-nums">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                  <span>1 warning</span>
+                </span>
+                <span class="text-light-outline-variant" aria-hidden="true">·</span>
+                <span class="text-light-on-surface-variant tabular-nums">0 errors</span>
+              </button>
+
+              <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span>File</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Middle Row: Collapsible Left Explorer + Dominant Main Editor -->
+          <div class="flex flex-col lg:flex-row min-w-0">
+
+            <!-- Left Explorer (Collapsible) -->
+            <aside id="file-explorer-aside" aria-label="Project file explorer" class="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-low flex flex-col">
+              <div class="px-3.5 py-2.5 border-b border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-md uppercase tracking-wide text-light-on-surface-variant" data-design-text-token="label-md">Explorer</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">11 files</span>
+              </div>
+
+              <nav id="file-explorer-list" aria-label="File hierarchy" class="p-2 flex flex-col gap-0.5">
+                <!-- Folder: src/ -->
+                <button type="button" data-folder-toggle="src" aria-expanded="true" class="folder-toggle-btn w-full px-2 py-1.5 rounded text-left flex items-center gap-1.5 text-light-on-surface hover:bg-light-surface-container font-body text-label-md">
+                  <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+                  <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">folder_open</span>
+                  <span>src</span>
+                </button>
+                <div data-folder-children="src" class="pl-4 flex flex-col gap-0.5">
+                  <button type="button" data-file="src/client.py" aria-current="true" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 bg-light-secondary-container text-light-primary font-mono text-mono-sm font-medium">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                    <span>client.py</span>
+                  </button>
+                  <button type="button" data-file="src/auth.py" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center justify-between gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-md text-status-scaffolded" aria-hidden="true">key</span>
+                      <span>auth.py</span>
+                    </span>
+                    <span class="font-body text-label-md text-status-scaffolded" data-design-text-token="label-md">Scaffold</span>
+                  </button>
+                  <button type="button" data-file="src/resources.py" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                    <span>resources.py</span>
+                  </button>
+                  <button type="button" data-file="src/pagination.py" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center justify-between gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                      <span>pagination.py</span>
+                    </span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-status-simulated-bg text-status-simulated font-mono text-mono-sm" title="1 warning" aria-label="1 warning">1</span>
+                  </button>
+                  <button type="button" data-file="src/exceptions.py" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+                    <span>exceptions.py</span>
+                  </button>
+                </div>
+
+                <!-- Folder: tests/ -->
+                <button type="button" data-folder-toggle="tests" aria-expanded="true" class="folder-toggle-btn w-full px-2 py-1.5 rounded text-left flex items-center gap-1.5 text-light-on-surface hover:bg-light-surface-container font-body text-label-md mt-1">
+                  <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+                  <span class="material-symbols-outlined text-body-md text-status-implemented" aria-hidden="true">folder_open</span>
+                  <span>tests</span>
+                </button>
+                <div data-folder-children="tests" class="pl-4 flex flex-col gap-0.5">
+                  <button type="button" data-file="tests/test_client.py" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md text-status-implemented" aria-hidden="true">science</span>
+                    <span>test_client.py</span>
+                  </button>
+                </div>
+
+                <!-- Root Files -->
+                <div class="mt-1 pt-1 border-t border-light-outline-variant flex flex-col gap-0.5">
+                  <button type="button" data-file="README.md" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">description</span>
+                    <span>README.md</span>
+                  </button>
+                  <button type="button" data-file=".env.example" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">tune</span>
+                    <span>.env.example</span>
+                  </button>
+                  <button type="button" data-file="pyproject.toml" class="file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+                    <span>pyproject.toml</span>
+                  </button>
+                </div>
+              </nav>
+            </aside>
+
+            <!-- Dominant Main Editor -->
+            <div class="flex-1 min-w-0 flex flex-col bg-light-surface-container-lowest">
+              <!-- Editor Breadcrumb & Status -->
+              <div class="px-4 py-2 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 bg-light-surface-container-lowest">
+                <div class="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant">
+                  <span>calendly_sync</span>
+                  <span>/</span>
+                  <code id="editor-filename" class="text-light-on-surface font-medium">src/client.py</code>
+                </div>
+                <span id="editor-file-status" class="font-body text-label-md text-status-implemented" data-design-text-token="label-md">Ready · Python 3.11+</span>
+              </div>
+
+              <!-- Code Body with Line Numbers -->
+              <div id="code-editor-body" class="p-4 font-mono text-mono-sm leading-relaxed overflow-x-auto bg-light-surface-container-lowest">
+                <div id="code-lines-container" class="flex flex-col gap-0.5">
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">1</span><code><span class="text-light-on-surface-variant"># src/client.py — Reusable Calendly API client</span></code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">2</span><code><span class="text-light-primary">import</span> time, httpx</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">3</span><code><span class="text-light-primary">from</span> src.auth <span class="text-light-primary">import</span> get_auth_headers</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">4</span><code><span class="text-light-primary">from</span> src.exceptions <span class="text-light-primary">import</span> IntegrationAPIError</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">5</span><code> </code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">6</span><code><span class="text-light-primary">class</span> <span class="text-status-scaffolded">CalendlyClient</span>:</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">7</span><code>    <span class="text-status-implemented">&#34;&#34;&#34;Read-only HTTP client with rate-limit retry.&#34;&#34;&#34;</span></code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">8</span><code> </code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">9</span><code>    <span class="text-light-primary">def</span> <span class="text-status-scaffolded">__init__</span>(self, base_url=<span class="text-status-implemented">&#34;https://api.calendly.com&#34;</span>):</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">10</span><code>        self._client = httpx.Client(</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">11</span><code>            base_url=base_url,</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">12</span><code>            headers=get_auth_headers(),</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">13</span><code>            timeout=30.0,</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">14</span><code>        )</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">15</span><code> </code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">16</span><code>    <span class="text-light-primary">def</span> <span class="text-status-scaffolded">get</span>(self, path: str, params: dict | None = None):</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">17</span><code>        resp = self._client.get(path, params=params)</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">18</span><code>        resp.raise_for_status()</code></div>
+                  <div class="flex gap-4"><span class="w-6 text-right text-light-on-surface-variant select-none">19</span><code>        <span class="text-light-primary">return</span> resp.json()</code></div>
+                </div>
+              </div>
+
+              <!-- File Context Footer -->
+              <div class="px-4 py-2.5 border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-2">
+                <p id="file-explanation-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Wraps httpx.Client with base URL, timeouts, and exponential-backoff retries on HTTP 429 rate limits.
+                </p>
+                <a id="doc-ref-link" href="#doc-ref" class="inline-flex items-center gap-1 font-body text-label-md text-light-primary hover:underline shrink-0">
+                  <span>Calendly API · Rate Limits</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTEGRATED BOTTOM PANEL (VS Code-Inspired: Collapsible & Resizable, Collapsed by Default) -->
+          <div id="integrated-bottom-panel" class="border-t border-light-outline-variant bg-light-surface-container-lowest flex flex-col">
+            <!-- Resize Handle (Visible when expanded) -->
+            <div id="bottom-panel-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize bottom panel" class="h-1.5 bg-light-surface-container-low hover:bg-light-secondary-container cursor-row-resize flex items-center justify-center border-b border-light-outline-variant">
+              <span class="w-8 h-0.5 rounded bg-light-outline-variant" aria-hidden="true"></span>
+            </div>
+
+            <!-- Panel Tab Bar (Always visible; shows compact issue counts when collapsed) -->
+            <div class="px-3 py-1.5 bg-light-surface-container-low flex flex-wrap items-center justify-between gap-2">
+              <div role="tablist" aria-label="Integrated workspace panels" class="flex items-center gap-1">
+                <button type="button" role="tab" id="bp-tab-problems" aria-selected="false" data-bp-tab="problems" class="bp-tab-btn inline-flex items-center gap-1.5 px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md">
+                  <span>Problems</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-status-simulated-bg text-status-simulated font-mono text-mono-sm tabular-nums">0 err · 1 warn</span>
+                </button>
+                <button type="button" role="tab" id="bp-tab-output" aria-selected="false" data-bp-tab="output" class="bp-tab-btn inline-flex items-center gap-1.5 px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md">
+                  <span>Output</span>
+                </button>
+                <button type="button" role="tab" id="bp-tab-terminal" aria-selected="true" data-bp-tab="terminal" class="bp-tab-btn inline-flex items-center gap-1.5 px-3 py-1 rounded text-light-primary bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md shadow-sm">
+                  <span>Terminal</span>
+                  <span class="font-body text-label-md text-light-on-surface-variant">(Restricted)</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="../v6-validation-report/ValidationReport.html" class="font-body text-label-md text-light-primary hover:underline px-2">View Full Report</a>
+                <button id="toggle-bottom-panel-btn" type="button" aria-expanded="true" aria-controls="bottom-panel-body" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-body text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_up</span>
+                  <span id="toggle-bottom-panel-label">Collapse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Body -->
+            <div id="bottom-panel-body" class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+
+              <!-- TAB 1: PROBLEMS (Grouped by severity; synced with Code Health) -->
+              <div id="bp-panel-problems" role="tabpanel" aria-labelledby="bp-tab-problems" hidden class="divide-y divide-light-outline-variant">
+                <div class="px-4 py-2 bg-light-surface-container-low flex items-center justify-between">
+                  <span class="font-body text-label-md text-light-on-surface">Warnings (1) · Errors (0) · Not run (1)</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Synced with Code Health checks · Click an item to jump to line</span>
+                </div>
+                <button type="button" data-jump-file="src/pagination.py" data-jump-line="6" class="problem-jump-btn w-full px-4 py-2.5 text-left hover:bg-light-surface-container-low flex flex-wrap items-center justify-between gap-2 transition-colors duration-state-change">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="material-symbols-outlined text-title-md text-status-simulated shrink-0" aria-hidden="true">warning</span>
+                    <span class="font-body text-body-sm text-light-on-surface font-medium">Schema consistency:</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">next_page_token can be null on the final page, but the model expects str.</span>
+                  </span>
+                  <code class="font-mono text-mono-sm text-light-primary shrink-0">src/pagination.py:6</code>
+                </button>
+                <button type="button" data-jump-file="tests/test_client.py" data-jump-line="1" class="problem-jump-btn w-full px-4 py-2.5 text-left hover:bg-light-surface-container-low flex flex-wrap items-center justify-between gap-2 transition-colors duration-state-change">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">schedule</span>
+                    <span class="font-body text-body-sm text-light-on-surface font-medium">Contract tests (Not run):</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Live provider contract checks require your own API token locally.</span>
+                  </span>
+                  <code class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">tests/test_client.py:1</code>
+                </button>
+              </div>
+
+              <!-- TAB 2: OUTPUT -->
+              <div id="bp-panel-output" role="tabpanel" aria-labelledby="bp-tab-output" hidden class="p-4 font-mono text-mono-sm flex flex-col gap-1.5 bg-light-surface-container-lowest">
+                <div class="flex items-center gap-3"><span class="text-light-on-surface-variant">09:04:10.218</span><span class="px-1.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-body text-label-md">INFO</span><span>Codegen: Generated 11 files for calendly_sync (Python 3.11+)</span></div>
+                <div class="flex items-center gap-3"><span class="text-light-on-surface-variant">09:04:11.042</span><span class="px-1.5 py-0.5 rounded bg-status-implemented-bg text-status-implemented font-body text-label-md">PASS</span><span>Syntax &amp; Ruff formatting: 11/11 files clean</span></div>
+                <div class="flex items-center gap-3"><span class="text-light-on-surface-variant">09:04:11.490</span><span class="px-1.5 py-0.5 rounded bg-status-simulated-bg text-status-simulated font-body text-label-md">WARN</span><span>Schema consistency: src/pagination.py:6 — next_page_token may be None</span></div>
+                <div class="flex items-center gap-3"><span class="text-light-on-surface-variant">09:04:12.104</span><span class="px-1.5 py-0.5 rounded bg-status-implemented-bg text-status-implemented font-body text-label-md">PASS</span><span>Unit tests (mocked): 6 passed in 0.18s</span></div>
+              </div>
+
+              <!-- TAB 3: TERMINAL (Restricted Approved Commands Only) -->
+              <div id="bp-panel-terminal" role="tabpanel" aria-labelledby="bp-tab-terminal" class="p-4 flex flex-col gap-3 bg-light-surface-container-lowest">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-light-secondary-container text-light-primary font-body text-label-md">Restricted sandbox</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Approved commands only · No unrestricted shell or external network access</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-run-cmd="pytest tests/ --mock" class="term-cmd-chip px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-mono text-mono-sm text-light-on-surface">pytest tests/ --mock</button>
+                    <button type="button" data-run-cmd="ruff check src/" class="term-cmd-chip px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-mono text-mono-sm text-light-on-surface">ruff check src/</button>
+                  </div>
+                </div>
+                <div id="terminal-output" class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface flex flex-col gap-1">
+                  <div><span class="text-light-primary">$</span> pytest tests/ --mock</div>
+                  <div class="text-status-implemented">6 passed in 0.18s (mocked OpenAPI fixtures)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const files = {
+        'src/client.py': {
+          status: 'Ready · Python 3.11+',
+          statusClass: 'font-body text-label-md text-status-implemented',
+          about: 'Wraps httpx.Client with base URL, timeouts, and exponential-backoff retries on HTTP 429 rate limits.',
+          doc: 'Calendly API · Rate Limits',
+          lines: [
+            '<span class="text-light-on-surface-variant"># src/client.py — Reusable Calendly API client</span>',
+            '<span class="text-light-primary">import</span> time, httpx',
+            '<span class="text-light-primary">from</span> src.auth <span class="text-light-primary">import</span> get_auth_headers',
+            '<span class="text-light-primary">from</span> src.exceptions <span class="text-light-primary">import</span> IntegrationAPIError',
+            '&nbsp;',
+            '<span class="text-light-primary">class</span> <span class="text-status-scaffolded">CalendlyClient</span>:',
+            '    <span class="text-status-implemented">"""Read-only HTTP client with rate-limit retry."""</span>',
+            '&nbsp;',
+            '    <span class="text-light-primary">def</span> <span class="text-status-scaffolded">__init__</span>(self, base_url=<span class="text-status-implemented">"https://api.calendly.com"</span>):',
+            '        self._client = httpx.Client(',
+            '            base_url=base_url,',
+            '            headers=get_auth_headers(),',
+            '            timeout=30.0,',
+            '        )',
+            '&nbsp;',
+            '    <span class="text-light-primary">def</span> <span class="text-status-scaffolded">get</span>(self, path: str, params: dict | None = None):',
+            '        resp = self._client.get(path, params=params)',
+            '        resp.raise_for_status()',
+            '        <span class="text-light-primary">return</span> resp.json()'
+          ]
+        },
+        'src/pagination.py': {
+          status: '1 warning · Line 6',
+          statusClass: 'font-body text-label-md text-status-simulated',
+          about: 'Cursor pagination helper iterating over Calendly collection responses.',
+          doc: 'Calendly API · Pagination',
+          lines: [
+            '<span class="text-light-on-surface-variant"># src/pagination.py — Cursor pagination helper</span>',
+            '<span class="text-light-primary">from</span> pydantic <span class="text-light-primary">import</span> BaseModel',
+            '&nbsp;',
+            '<span class="text-light-primary">class</span> <span class="text-status-scaffolded">PaginationMeta</span>(BaseModel):',
+            '    count: int',
+            '    next_page_token: str  <span class="text-status-simulated"># Line 6: may be None on final page</span>',
+            '&nbsp;',
+            '<span class="text-light-primary">def</span> <span class="text-status-scaffolded">iter_pages</span>(client, path: str, params: dict):',
+            '    cursor = None',
+            '    <span class="text-light-primary">while</span> True:',
+            '        data = client.get(path, params=params)',
+            '        <span class="text-light-primary">yield from</span> data.get(<span class="text-status-implemented">"collection"</span>, [])'
+          ]
+        },
+        'tests/test_client.py': {
+          status: 'Mock tests passing',
+          statusClass: 'font-body text-label-md text-status-implemented',
+          about: 'Deterministic unit tests using mocked OpenAPI fixture payloads. Live contract tests are not run automatically.',
+          doc: 'Testing Guide · Mock Fixtures',
+          lines: [
+            '<span class="text-light-on-surface-variant"># tests/test_client.py — Mocked client tests</span>',
+            '<span class="text-light-primary">from</span> src.client <span class="text-light-primary">import</span> CalendlyClient',
+            '&nbsp;',
+            '<span class="text-light-primary">def</span> <span class="text-status-scaffolded">test_list_scheduled_events_mock</span>(httpx_mock):',
+            '    httpx_mock.add_response(json={<span class="text-status-implemented">"collection"</span>: []})',
+            '    client = CalendlyClient()',
+            '    <span class="text-light-primary">assert</span> client.get(<span class="text-status-implemented">"/scheduled_events"</span>) == {<span class="text-status-implemented">"collection"</span>: []}'
+          ]
+        }
+      };
+
+      const editorFilename = document.getElementById('editor-filename');
+      const editorStatus = document.getElementById('editor-file-status');
+      const codeLines = document.getElementById('code-lines-container');
+      const fileAbout = document.getElementById('file-explanation-text');
+      const docLink = document.getElementById('doc-ref-link');
+
+      function openFile(fileKey, highlightLine) {
+        const f = files[fileKey] || files['src/client.py'];
+        editorFilename.textContent = fileKey;
+        editorStatus.textContent = f.status;
+        editorStatus.className = f.statusClass;
+        fileAbout.textContent = f.about;
+        if (docLink) docLink.querySelector('span').textContent = f.doc;
+
+        codeLines.innerHTML = f.lines.map((lineHtml, idx) => {
+          const lineNum = idx + 1;
+          const isHi = highlightLine === lineNum;
+          return `<div class="flex gap-4 ${isHi ? 'bg-status-simulated-bg border-l-2 border-status-simulated -mx-2 px-2' : ''}"><span class="w-6 text-right text-light-on-surface-variant select-none">${lineNum}</span><code>${lineHtml}</code></div>`;
+        }).join('');
+
+        document.querySelectorAll('.file-btn').forEach((b) => {
+          const active = b.dataset.file === fileKey;
+          b.setAttribute('aria-current', String(active));
+          b.className = active
+            ? 'file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center justify-between gap-2 bg-light-secondary-container text-light-primary font-mono text-mono-sm font-medium'
+            : 'file-btn w-full px-2.5 py-1.5 rounded text-left flex items-center justify-between gap-2 text-light-on-surface-variant hover:bg-light-surface-container font-mono text-mono-sm';
+        });
+        document.querySelectorAll('.editor-tab-btn').forEach((t) => {
+          const active = t.dataset.tabFile === fileKey;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'editor-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-mono text-mono-sm font-medium shadow-sm'
+            : 'editor-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface font-mono text-mono-sm';
+        });
+      }
+
+      // Explorer Toggle
+      const explorerBtn = document.getElementById('toggle-explorer-btn');
+      const explorerAside = document.getElementById('file-explorer-aside');
+      explorerBtn?.addEventListener('click', () => {
+        const exp = explorerBtn.getAttribute('aria-expanded') === 'true';
+        explorerBtn.setAttribute('aria-expanded', String(!exp));
+        exp ? explorerAside?.setAttribute('hidden', '') : explorerAside?.removeAttribute('hidden');
+      });
+
+      // Folder Collapse
+      document.querySelectorAll('.folder-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.folderToggle;
+          const child = document.querySelector(`[data-folder-children="${key}"]`);
+          const exp = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!exp));
+          exp ? child?.setAttribute('hidden', '') : child?.removeAttribute('hidden');
+        });
+      });
+
+      document.querySelectorAll('.file-btn').forEach((b) => b.addEventListener('click', () => openFile(b.dataset.file)));
+      document.querySelectorAll('.editor-tab-btn').forEach((t) => t.addEventListener('click', () => openFile(t.dataset.tabFile)));
+
+      // Integrated Bottom Panel Collapse & Tab Switching (Preserves selected tab)
+      const bpBody = document.getElementById('bottom-panel-body');
+      const bpResizer = document.getElementById('bottom-panel-resizer');
+      const bpToggleBtn = document.getElementById('toggle-bottom-panel-btn');
+      const bpToggleLabel = document.getElementById('toggle-bottom-panel-label');
+      const bpPanels = {
+        problems: document.getElementById('bp-panel-problems'),
+        output: document.getElementById('bp-panel-output'),
+        terminal: document.getElementById('bp-panel-terminal')
+      };
+
+      function setBottomPanelExpanded(expanded) {
+        bpToggleBtn?.setAttribute('aria-expanded', String(expanded));
+        if (bpToggleLabel) bpToggleLabel.textContent = expanded ? 'Collapse' : 'Expand';
+        if (expanded) {
+          bpBody?.removeAttribute('hidden');
+          bpResizer?.removeAttribute('hidden');
+        } else {
+          bpBody?.setAttribute('hidden', '');
+          bpResizer?.setAttribute('hidden', '');
+        }
+      }
+
+      function switchBottomTab(tabName) {
+        document.querySelectorAll('.bp-tab-btn').forEach((b) => {
+          const active = b.dataset.bpTab === tabName;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'bp-tab-btn inline-flex items-center gap-1.5 px-3 py-1 rounded text-light-primary bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md shadow-sm'
+            : 'bp-tab-btn inline-flex items-center gap-1.5 px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md';
+        });
+        Object.entries(bpPanels).forEach(([k, p]) => {
+          if (!p) return;
+          k === tabName ? p.removeAttribute('hidden') : p.setAttribute('hidden', '');
+        });
+        setBottomPanelExpanded(true);
+      }
+
+      bpToggleBtn?.addEventListener('click', () => {
+        const exp = bpToggleBtn.getAttribute('aria-expanded') === 'true';
+        setBottomPanelExpanded(!exp);
+      });
+      document.querySelectorAll('.bp-tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchBottomTab(b.dataset.bpTab));
+      });
+      document.getElementById('code-health-btn')?.addEventListener('click', () => switchBottomTab('problems'));
+
+      document.querySelectorAll('.problem-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openFile(btn.dataset.jumpFile, Number(btn.dataset.jumpLine)));
+      });
+
+      document.querySelectorAll('.term-cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const out = document.getElementById('terminal-output');
+          if (!out) return;
+          const cmd = chip.dataset.runCmd;
+          out.innerHTML = cmd.includes('ruff')
+            ? `<div><span class="text-light-primary">$</span> ${cmd}</div><div class="text-status-implemented">All checks passed (11 files scanned)</div>`
+            : `<div><span class="text-light-primary">$</span> ${cmd}</div><div class="text-status-implemented">6 passed in 0.18s (mocked OpenAPI fixtures)</div>`;
+        });
+      });
+      try {
+        if (sessionStorage.getItem('v6_schema_fix_applied') === 'true') {
+          document.getElementById('validation-notice-banner')?.setAttribute('hidden', '');
+          const chBtn = document.getElementById('code-health-btn');
+          if (chBtn) {
+            chBtn.innerHTML = '<span class="material-symbols-outlined text-body-md text-status-implemented" aria-hidden="true">check_circle</span><span class="tabular-nums">8 passed</span><span class="text-light-outline-variant" aria-hidden="true">·</span><span class="text-light-on-surface-variant tabular-nums">0 warnings</span><span class="text-light-outline-variant" aria-hidden="true">·</span><span class="text-light-on-surface-variant tabular-nums">0 errors</span>';
+          }
+          const probBadge = document.querySelector('#bp-tab-problems span:last-child');
+          if (probBadge) { probBadge.textContent = '0 err · 0 warn'; probBadge.className = 'px-1.5 py-0.5 rounded-full bg-status-implemented-bg text-status-implemented font-mono text-mono-sm tabular-nums'; }
+          const probSummary = document.querySelector('#bp-panel-problems > div:first-child span:first-child');
+          if (probSummary) probSummary.textContent = 'Warnings (0) · Errors (0) · Not run (1)';
+          const schemaProb = document.querySelector('#bp-panel-problems [data-jump-file="src/pagination.py"]');
+          if (schemaProb) schemaProb.setAttribute('hidden', '');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+
+</body></html>
