@@ -56,7 +56,7 @@ Open `http://localhost:3000`. FastAPI health and interactive docs are available 
 - **Discovery, configuration & generation:** Filter/group documented operations, select read-only `GET` operations, set additive options (`include_readme`, `include_env_example`, `package_name`, `timeout_seconds`), and provide an optional **Custom requirement** (interpreted by Gemini `gemini-3.5-flash-lite` into strictly validated JSON against the parsed OpenAPI catalogue, with automatic deterministic fallback; Python code generation stays deterministic and unfulfilled/missing capabilities are explicitly reported).
 - **Generated Python package:** Includes `APIClient` (`httpx`), documented auth scaffolding, typed operation wrappers (e.g., `int` for `integer` parameters with runtime guards), `Accept: application/json` negotiation with explicit warnings for unsupported formats (such as XML), consistent `IntegrationAPIError` status/description handling, logging, `requirements.txt`, optional `.env.example`, and `README.md`.
 - **Code Workspace, Validation & Remediation:** Inspect generated snapshots, run AST + `compile()` static validation and policy checks, review before/after diffs, and explicitly apply proposed fixes as new immutable versions.
-- **Try It Out (offline fixtures) & Processing Status:** Simulate `GET` responses and error scenarios using local OpenAPI-derived fixtures (zero live calls) and inspect persisted IndexedDB processing states (no fake queues or percentages).
+- **Try It Out (offline fixtures), Processing Status & ZIP Download:** Simulate `GET` responses and error scenarios using local OpenAPI-derived fixtures (zero live calls), inspect persisted IndexedDB processing states (no fake queues or percentages), and download any generated package version as a ZIP archive.
 
 ## Run Offline Tests
 
@@ -102,6 +102,8 @@ An optional, assignment-level Docker sandbox lets you verify a generated ZIP pac
 .\backend\.venv\Scripts\python.exe sandbox\run_sandbox.py testData\petstore-verified-v1.zip
 ```
 
+*(Pass any generated ZIP downloaded from the app if `testData\petstore-verified-v1.zip` is not present locally — `*.zip` files are ignored by `.gitignore`.)*
+
 Optional flags: `--timeout 15 --memory 256m --cpus 0.5 --pids-limit 64`. Exit codes: `0` (passed), `1` (failed/timeout), `2` (Docker sandbox unavailable).
 
 ### What Has and Has Not Been Verified Locally
@@ -117,9 +119,7 @@ Optional flags: `--timeout 15 --memory 256m --cpus 0.5 --pids-limit 64`. Exit co
 
 ## Documentation
 
-- [SUBMISSION_UPDATED.md](SUBMISSION_UPDATED.md) — Architecture, requirement audit, AI model choice & hybrid generation rationale, security safeguards, validation/testing tiers, and limitations.
-- [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) — Stage-by-stage implementation and verification log.
-- [UI_POLISH_BACKLOG.md](UI_POLISH_BACKLOG.md) — Minor deferred visual polish items.
+- [SUBMISSION_UPDATED.md](SUBMISSION_UPDATED.md) — Architecture, requirement coverage, AI model choice and hybrid generation approach, security safeguards, validation and testing tiers, and known limitations.
 
 ## Notes & Persistence
 
